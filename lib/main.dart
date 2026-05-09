@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'pages/detail_page.dart';
+import 'pages/tips_page.dart';
+import 'pages/form_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,7 +16,7 @@ class MyApp extends StatelessWidget {
       title: 'Wisata Jogja',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFE91E7A)),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1E2A4A)),
         useMaterial3: true,
         fontFamily: 'Roboto',
       ),
@@ -22,11 +25,13 @@ class MyApp extends StatelessWidget {
   }
 }
 
-const kPrimary = Color(0xFFE91E7A);
-const kPrimaryLight = Color(0xFFFCE4EC);
-const kBackground = Color(0xFFFFF0F5);
-const kTextDark = Color(0xFF1C1C1E);
-const kTextGrey = Color(0xFF9E9E9E);
+// === WARNA TEMA "TAMAN AJAIB" ===
+const kPrimary      = Color(0xFF1E2A4A); // Navy Dark
+const kSecondary    = Color(0xFF6B7F6B); // Sage Green
+const kPrimaryLight = Color(0xFFE8F0E8); // Mint Light (latar chip/ikon)
+const kBackground   = Color(0xFFF5F7F5); // Putih kehijauan lembut
+const kTextDark     = Color(0xFF1C1C1E); // Hitam gelap
+const kTextGrey     = Color(0xFF9E9E9E); // Abu-abu
 
 class TempatWisata {
   final String nama;
@@ -139,11 +144,11 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int _currentIndex = 0;
 
+  // ✅ FIX: FormPage & TipsPage sudah terhubung, jadi 4 tab saja
   final List<Widget> _pages = const [
     HomePage(),
-    Scaffold(body: Center(child: Text('Simpan'))),
-    Scaffold(body: Center(child: Text('Favorit'))),
-    Scaffold(body: Center(child: Text('Kategori'))),
+    FormPage(),
+    TipsPage(),
     Scaffold(body: Center(child: Text('Profil'))),
   ];
 
@@ -170,12 +175,28 @@ class _MainPageState extends State<MainPage> {
           elevation: 0,
           selectedLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
           unselectedLabelStyle: const TextStyle(fontSize: 11),
+          // ✅ FIX: 4 tab, label sesuai isi halaman
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home_outlined), activeIcon: Icon(Icons.home), label: 'Beranda'),
-            BottomNavigationBarItem(icon: Icon(Icons.shopping_bag_outlined), activeIcon: Icon(Icons.shopping_bag), label: 'Simpan'),
-            BottomNavigationBarItem(icon: Icon(Icons.favorite_outline), activeIcon: Icon(Icons.favorite), label: 'Favorit'),
-            BottomNavigationBarItem(icon: Icon(Icons.grid_view_outlined), activeIcon: Icon(Icons.grid_view), label: 'Kategori'),
-            BottomNavigationBarItem(icon: Icon(Icons.person_outline), activeIcon: Icon(Icons.person), label: 'Profil'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_outlined),
+              activeIcon: Icon(Icons.home),
+              label: 'Beranda',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.edit_outlined),
+              activeIcon: Icon(Icons.edit),
+              label: 'Saran',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.lightbulb_outline),
+              activeIcon: Icon(Icons.lightbulb),
+              label: 'Tips',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_outline),
+              activeIcon: Icon(Icons.person),
+              label: 'Profil',
+            ),
           ],
         ),
       ),
@@ -211,6 +232,7 @@ class _HomePageState extends State<HomePage> {
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: filtered.length + 3,
             itemBuilder: (context, index) {
+              // === HEADER ===
               if (index == 0) {
                 return Container(
                   color: kPrimary,
@@ -226,14 +248,14 @@ class _HomePageState extends State<HomePage> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(Icons.place, color: kPrimary, size: 22),
+                            child: const Icon(Icons.place, color: kSecondary, size: 22),
                           ),
                           const SizedBox(width: 10),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: const [
                               Text('WisataJogja', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20, letterSpacing: 0.5)),
-                              Text('Explore Yogyakarta', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                              Text('Explore Yogyakarta', style: TextStyle(color: Color(0xFFB0BEC5), fontSize: 11)),
                             ],
                           ),
                           const Spacer(),
@@ -241,19 +263,19 @@ class _HomePageState extends State<HomePage> {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      const Text('Selamat datang! 👋', style: TextStyle(color: Colors.white70, fontSize: 13)),
+                      const Text('Selamat datang! 👋', style: TextStyle(color: Color(0xFFB0C4B0), fontSize: 13)),
                       const SizedBox(height: 2),
                       const Text('Cari destinasi wisata\nfavorit kamu?', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20, height: 1.3)),
                       const SizedBox(height: 16),
                       Container(
                         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-                        child: const TextField(
+                        child: TextField(
                           decoration: InputDecoration(
                             hintText: 'Cari destinasi wisata...',
-                            hintStyle: TextStyle(color: kTextGrey, fontSize: 14),
-                            prefixIcon: Icon(Icons.search, color: kPrimary),
+                            hintStyle: const TextStyle(color: kTextGrey, fontSize: 14),
+                            prefixIcon: const Icon(Icons.search, color: kSecondary),
                             border: InputBorder.none,
-                            contentPadding: EdgeInsets.symmetric(vertical: 14),
+                            contentPadding: const EdgeInsets.symmetric(vertical: 14),
                           ),
                         ),
                       ),
@@ -262,6 +284,7 @@ class _HomePageState extends State<HomePage> {
                 );
               }
 
+              // === KATEGORI ===
               if (index == 1) {
                 return Container(
                   color: Colors.white,
@@ -275,7 +298,7 @@ class _HomePageState extends State<HomePage> {
                           children: [
                             const Text('Kategori', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: kTextDark)),
                             const Spacer(),
-                            Text('Semua →', style: TextStyle(color: kPrimary, fontSize: 13, fontWeight: FontWeight.w500)),
+                            Text('Semua →', style: TextStyle(color: kSecondary, fontSize: 13, fontWeight: FontWeight.w500)),
                           ],
                         ),
                       ),
@@ -295,7 +318,14 @@ class _HomePageState extends State<HomePage> {
                                   color: isSelected ? kPrimary : kPrimaryLight,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: Text(k, style: TextStyle(color: isSelected ? Colors.white : kPrimary, fontWeight: FontWeight.w600, fontSize: 13)),
+                                child: Text(
+                                  k,
+                                  style: TextStyle(
+                                    color: isSelected ? Colors.white : kSecondary,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13,
+                                  ),
+                                ),
                               ),
                             );
                           }).toList(),
@@ -306,6 +336,7 @@ class _HomePageState extends State<HomePage> {
                 );
               }
 
+              // === JUMLAH DESTINASI ===
               if (index == 2) {
                 return Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -313,7 +344,7 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       Text('${filtered.length} Destinasi ditemukan', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: kTextDark)),
                       const Spacer(),
-                      Text(_selectedKategori, style: const TextStyle(color: kPrimary, fontSize: 13, fontWeight: FontWeight.w500)),
+                      Text(_selectedKategori, style: const TextStyle(color: kSecondary, fontSize: 13, fontWeight: FontWeight.w500)),
                     ],
                   ),
                 );
@@ -357,9 +388,9 @@ class _WisataCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: kPrimaryLight,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: kPrimary.withOpacity(0.2), width: 1.5),
+                border: Border.all(color: kSecondary.withOpacity(0.3), width: 1.5),
               ),
-              child: Icon(wisata.icon, color: kPrimary, size: 28),
+              child: Icon(wisata.icon, color: kSecondary, size: 28),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -394,7 +425,7 @@ class _WisataCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(color: kPrimaryLight, borderRadius: BorderRadius.circular(6)),
-                    child: Text(wisata.kategori, style: const TextStyle(fontSize: 11, color: kPrimary, fontWeight: FontWeight.w600)),
+                    child: Text(wisata.kategori, style: const TextStyle(fontSize: 11, color: kSecondary, fontWeight: FontWeight.w600)),
                   ),
                   const SizedBox(height: 6),
                   Text(wisata.deskripsi, style: const TextStyle(fontSize: 13, color: kTextGrey, height: 1.4), maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -405,10 +436,18 @@ class _WisataCard extends StatelessWidget {
                       const SizedBox(width: 3),
                       Expanded(child: Text(wisata.lokasi, style: const TextStyle(fontSize: 12, color: kTextGrey), overflow: TextOverflow.ellipsis)),
                       const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                        decoration: BoxDecoration(color: kPrimary, borderRadius: BorderRadius.circular(8)),
-                        child: const Text('Detail', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => DetailPage(wisata: wisata)),
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                          decoration: BoxDecoration(color: kPrimary, borderRadius: BorderRadius.circular(8)),
+                          child: const Text('Detail', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
+                        ),
                       ),
                     ],
                   ),
